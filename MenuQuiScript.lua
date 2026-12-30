@@ -150,15 +150,15 @@ local Screen = New("ScreenGui", Parent, {
 -- FLOATING Q LAUNCHER
 local Logo = Button(
     Screen, "Q",
-    UDim2.new(0, 35, 0.5, -30),
-    UDim2.fromOffset(60, 60)
+    UDim2.new(0, 18, 0.5, -22),
+    UDim2.fromOffset(44, 44)
 )
 Logo.Name = "FloatingQ"
 Logo.BackgroundColor3 = Color3.fromRGB(10, 10, 15)
-Logo.TextSize = 34
+Logo.TextSize = 26
 Logo.Font = Enum.Font.GothamBold
 Logo.TextColor3 = Color3.new(1, 1, 1)
-Corner(Logo, 16)
+Corner(Logo, 12)
 
 local LogoStroke = Stroke(Logo, Config.Accent, 2)
 local LogoGlow = Stroke(Logo, Config.Accent, 5)
@@ -167,8 +167,8 @@ LogoGlow.Transparency = 0.65
 -- MAIN WINDOW
 local Main = New("Frame", Screen, {
     Name = "MainMenu",
-    Size = UDim2.fromOffset(720, 430),
-    Position = UDim2.new(0.5, -360, 0.5, -215),
+    Size = UDim2.fromOffset(600, 360),
+    Position = UDim2.new(0.5, -300, 0.5, -180),
     BackgroundColor3 = Color3.fromRGB(10, 10, 15),
     BackgroundTransparency = Config.MenuTransparency,
     Visible = false,
@@ -182,7 +182,7 @@ MainGlow.Transparency = 0.75
 
 -- HEADER
 local Header = New("Frame", Main, {
-    Size = UDim2.new(1, 0, 0, 75),
+    Size = UDim2.new(1, 0, 0, 62),
     BackgroundColor3 = Color3.fromRGB(17, 12, 18),
     BackgroundTransparency = Config.MenuTransparency
 })
@@ -194,69 +194,69 @@ local HeaderLine = New("Frame", Header, {
 })
 
 Label(
-    Header, "Q", 38,
-    UDim2.fromOffset(23, 12),
-    UDim2.fromOffset(48, 50),
+    Header, "Q", 30,
+    UDim2.fromOffset(17, 7),
+    UDim2.fromOffset(40, 46),
     Enum.Font.GothamBold
 ).TextColor3 = Config.Accent
 
 New("Frame", Header, {
-    Position = UDim2.fromOffset(77, 15),
-    Size = UDim2.new(0, 2, 0, 45),
+    Position = UDim2.fromOffset(65, 10),
+    Size = UDim2.new(0, 2, 0, 42),
     BackgroundColor3 = Config.Accent
 })
 
 Label(
-    Header, "QuiScript", 26,
-    UDim2.fromOffset(95, 8),
-    UDim2.fromOffset(210, 35),
+    Header, "QuiScript", 22,
+    UDim2.fromOffset(82, 4),
+    UDim2.fromOffset(190, 32),
     Enum.Font.GothamBold
 )
 
 Label(
     Header, "By Quirante", 13,
-    UDim2.fromOffset(97, 42),
-    UDim2.fromOffset(180, 22)
+    UDim2.fromOffset(84, 34),
+    UDim2.fromOffset(160, 20)
 ).TextColor3 = Color3.fromRGB(170, 170, 180)
 
 local Minimize = Button(
     Header, "−",
-    UDim2.new(1, -100, 0, 17),
-    UDim2.fromOffset(38, 38)
+    UDim2.new(1, -82, 0, 12),
+    UDim2.fromOffset(32, 32)
 )
 
 local Close = Button(
     Header, "×",
-    UDim2.new(1, -52, 0, 17),
-    UDim2.fromOffset(38, 38)
+    UDim2.new(1, -42, 0, 12),
+    UDim2.fromOffset(32, 32)
 )
 Corner(Minimize, 10)
 Corner(Close, 10)
 
 -- SIDEBAR
 local Sidebar = New("Frame", Main, {
-    Position = UDim2.fromOffset(0, 75),
-    Size = UDim2.new(0, 155, 1, -75),
+    Position = UDim2.fromOffset(0, 62),
+    Size = UDim2.new(0, 135, 1, -62),
     BackgroundColor3 = Color3.fromRGB(13, 13, 19),
     BackgroundTransparency = Config.MenuTransparency
 })
 
 New("Frame", Main, {
-    Position = UDim2.fromOffset(155, 75),
-    Size = UDim2.new(0, 1, 1, -75),
+    Position = UDim2.fromOffset(135, 62),
+    Size = UDim2.new(0, 1, 1, -62),
     BackgroundColor3 = Color3.fromRGB(55, 35, 42)
 })
 
 Label(
-    Sidebar, "QuiScript v1.0.0", 12,
-    UDim2.new(0, 15, 1, -35),
-    UDim2.new(1, -20, 0, 22)
+    Sidebar, "QuiScript v1.0.0", 10,
+    UDim2.new(0, 10, 1, -30),
+    UDim2.new(1, -14, 0, 20)
 ).TextColor3 = Color3.fromRGB(145, 145, 155)
 
 -- CONTENT AREA
 local Content = New("Frame", Main, {
-    Position = UDim2.fromOffset(170, 90),
-    Size = UDim2.new(1, -185, 1, -105),
+    Position = UDim2.fromOffset(150, 76),
+    Size = UDim2.new(1, -165, 1, -88),
     BackgroundTransparency = 1
 })
 
@@ -455,30 +455,30 @@ local function GameDetectionCard(parent, y)
     local frame = Card(
         parent,
         UDim2.fromOffset(5, y),
-        UDim2.new(1, -10, 0, 145)
+        UDim2.new(1, -10, 0, 132)
     )
 
     Label(
-        frame, "Game Detection", 16,
+        frame, "Game Detection", 14,
         UDim2.fromOffset(15, 8),
         UDim2.new(1, -30, 0, 25),
         Enum.Font.GothamBold
     )
 
     local GameName = Label(
-        frame, "Game: " .. GameInfo.Name, 12,
+        frame, "Game: " .. GameInfo.Name, 11,
         UDim2.fromOffset(15, 39),
         UDim2.new(1, -30, 0, 20)
     )
 
     Label(
-        frame, "Place ID: " .. tostring(CurrentPlaceId), 12,
+        frame, "Place ID: " .. tostring(CurrentPlaceId), 11,
         UDim2.fromOffset(15, 64),
         UDim2.new(1, -30, 0, 20)
     )
 
     Label(
-        frame, "Universe ID: " .. tostring(CurrentUniverseId), 12,
+        frame, "Universe ID: " .. tostring(CurrentUniverseId), 11,
         UDim2.fromOffset(15, 88),
         UDim2.new(1, -30, 0, 20)
     )
@@ -486,8 +486,8 @@ local function GameDetectionCard(parent, y)
     local Status = Label(
         frame,
         "Mode: " .. GameMode .. "  |  " .. GameStatus,
-        12,
-        UDim2.fromOffset(15, 113),
+        11,
+        UDim2.fromOffset(15, 108),
         UDim2.new(1, -30, 0, 20)
     )
 
@@ -512,9 +512,9 @@ local function ShowPage(name)
 
     if name == "Home" then
         Label(
-            Content, "Welcome to QuiScript!", 25,
-            UDim2.fromOffset(5, 5),
-            UDim2.new(1, -10, 0, 40),
+            Content, "Welcome to QuiScript!", 21,
+            UDim2.fromOffset(5, 3),
+            UDim2.new(1, -10, 0, 34),
             Enum.Font.GothamBold
         )
 
@@ -522,14 +522,14 @@ local function ShowPage(name)
             Content,
             "A simple, powerful and customizable GUI.",
             14,
-            UDim2.fromOffset(7, 48),
-            UDim2.new(1, -10, 0, 25)
+            UDim2.fromOffset(7, 40),
+            UDim2.new(1, -10, 0, 22)
         ).TextColor3 = Color3.fromRGB(160, 160, 170)
 
         local Welcome = Card(
             Content,
-            UDim2.fromOffset(5, 90),
-            UDim2.new(1, -10, 0, 75)
+            UDim2.fromOffset(5, 72),
+            UDim2.new(1, -10, 0, 65)
         )
 
         Label(
@@ -546,7 +546,7 @@ local function ShowPage(name)
             UDim2.new(1, -30, 0, 22)
         ).TextColor3 = Color3.fromRGB(165, 165, 175)
 
-        GameDetectionCard(Content, 180)
+        GameDetectionCard(Content, 150)
 
     elseif name == "Settings" then
         Label(
@@ -566,19 +566,19 @@ local function ShowPage(name)
 
         local Appearance = Card(
             Content,
-            UDim2.fromOffset(5, 75),
-            UDim2.new(1, -10, 0, 275)
+            UDim2.fromOffset(5, 65),
+            UDim2.new(1, -10, 0, 205)
         )
 
         Label(
-            Appearance, "Appearance", 17,
+            Appearance, "Appearance", 15,
             UDim2.fromOffset(15, 10),
             UDim2.new(1, -30, 0, 28),
             Enum.Font.GothamBold
         )
 
         CreateSlider(
-            Appearance, "Menu Transparency", 52,
+            Appearance, "Menu Transparency", 40,
             Config.MenuTransparency,
             function(value)
                 Config.MenuTransparency = value
@@ -587,7 +587,7 @@ local function ShowPage(name)
         )
 
         CreateSlider(
-            Appearance, "Logo Transparency", 105,
+            Appearance, "Logo Transparency", 78,
             Config.LogoTransparency,
             function(value)
                 Config.LogoTransparency = value
@@ -597,7 +597,7 @@ local function ShowPage(name)
 
         Label(
             Appearance, "Accent Color", 13,
-            UDim2.fromOffset(15, 165),
+            UDim2.fromOffset(15, 115),
             UDim2.fromOffset(150, 25)
         )
 
@@ -613,8 +613,8 @@ local function ShowPage(name)
         for i, color in ipairs(Colors) do
             local Swatch = Button(
                 Appearance, "",
-                UDim2.new(0, 170 + (i - 1) * 43, 0, 163),
-                UDim2.fromOffset(30, 30)
+                UDim2.new(0, 155 + (i - 1) * 38, 0, 113),
+                UDim2.fromOffset(26, 26)
             )
 
             Swatch.BackgroundColor3 = color
@@ -628,15 +628,15 @@ local function ShowPage(name)
 
         Label(
             Appearance, "Glow Effect", 13,
-            UDim2.fromOffset(15, 220),
+            UDim2.fromOffset(15, 153),
             UDim2.fromOffset(150, 30)
         )
 
         local GlowButton = Button(
             Appearance,
             Config.Glow and "ON" or "OFF",
-            UDim2.new(1, -85, 0, 215),
-            UDim2.fromOffset(65, 32)
+            UDim2.new(1, -75, 0, 148),
+            UDim2.fromOffset(58, 29)
         )
         Corner(GlowButton, 15)
 
@@ -656,8 +656,8 @@ local function ShowPage(name)
 
         local Reset = Button(
             Content, "Reset UI",
-            UDim2.fromOffset(5, 365),
-            UDim2.new(0.48, -5, 0, 42)
+            UDim2.fromOffset(5, 220),
+            UDim2.new(0.48, -5, 0, 35)
         )
         Corner(Reset, 10)
 
@@ -673,7 +673,7 @@ local function ShowPage(name)
 
         local Theme = Button(
             Content, "Default Theme",
-            UDim2.new(0.52, 0, 0, 365),
+            UDim2.new(0.52, 0, 0, 220),
             UDim2.new(0.48, -5, 0, 42)
         )
         Corner(Theme, 10)
@@ -753,8 +753,8 @@ local Pages = {
 for i, name in ipairs(Pages) do
     local Nav = Button(
         Sidebar, name,
-        UDim2.fromOffset(10, 12 + (i - 1) * 49),
-        UDim2.new(1, -20, 0, 41)
+        UDim2.fromOffset(8, 10 + (i - 1) * 43),
+        UDim2.new(1, -16, 0, 35)
     )
 
     Nav.Name = name
@@ -777,7 +777,7 @@ end
 -- OPEN / CLOSE ANIMATION
 local Open = false
 local Busy = false
-local OriginalSize = UDim2.fromOffset(720, 430)
+local OriginalSize = UDim2.fromOffset(600, 360)
 
 local function ToggleMenu()
     if Busy then return end
